@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://meridian.example/schemas/fnol_claim.schema.json",
+  "title": "First Notice of Loss",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["fnol_id", "customer_id", "policy_number", "date_of_loss", "location", "loss_type",
+               "description", "injuries", "reported_at", "channel"],
+  "properties": {
+    "fnol_id": {"type": "string", "pattern": "^FNOL-[A-Za-z0-9-]{6,}$"},
+    "customer_id": {"type": "string", "pattern": "^C-\\d+$"},
+    "policy_number": {"type": "string", "pattern": "^P-[A-Z]{2}-[A-Z]{2}-\\d{5}$"},
+    "date_of_loss": {"type": "string", "format": "date"},
+    "time_of_loss": {"type": ["string", "null"], "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"},
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["city", "state"],
+      "properties": {
+        "street": {"type": ["string", "null"]},
+        "city": {"type": "string", "minLength": 2},
+        "state": {"type": "string", "pattern": "^[A-Z]{2}$"},
+        "zip": {"type": ["string", "null"], "pattern": "^\\d{5}$"}
+      }
+    },
+    "loss_type": {"enum": ["collision", "glass", "theft", "vandalism", "hail", "fire", "water_damage", "flood", "other"]},
+    "description": {"type": "string", "minLength": 10},
+    "injuries": {"type": "boolean"},
+    "police_report_number": {"type": ["string", "null"]},
+    "other_party": {"type": ["string", "null"]},
+    "reported_at": {"type": "string", "format": "date-time"},
+    "channel": {"const": "chat"}
+  }
+}

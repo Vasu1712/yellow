@@ -1,0 +1,22 @@
+[project]
+name = "brief1-claims-assistant"
+version = "0.1.0"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.7",
+  "jsonschema>=4.22",
+  "rfc3339-validator>=0.1.4",   # makes jsonschema actually enforce "format": "date-time"
+  "python-dotenv>=1.0",
+  "httpx>=0.27",                # async Ollama client (JSON-schema structured outputs)
+  "docling>=2.0",               # PDF parsing: layout + TableFormer keeps the page-4 tables intact
+  "qdrant-client>=1.12,<1.13",  # pinned to match the qdrant/qdrant:v1.12.4 server in docker-compose.yml
+  "fastembed>=0.3",             # local ONNX embeddings: bge-small (dense) + Qdrant/bm25 (sparse)
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
